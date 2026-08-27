@@ -193,12 +193,12 @@ export default async function ProductsPage({
                     {product.discount_price ? (
                       <span className="flex items-center gap-1.5">
                         <span className="text-muted-foreground line-through">
-                          ${product.price.toFixed(2)}
+                          €{product.price.toFixed(2)}
                         </span>
-                        <span>${product.discount_price.toFixed(2)}</span>
+                        <span>€{product.discount_price.toFixed(2)}</span>
                       </span>
                     ) : (
-                      `$${product.price.toFixed(2)}`
+                      `€${product.price.toFixed(2)}`
                     )}
                   </TableCell>
                   <TableCell>{product.stock}</TableCell>

@@ -128,7 +128,7 @@ export function OrderForm({ customers, products }: OrderFormProps) {
                         <SelectContent>
                           {products.map((product) => (
                             <SelectItem key={product.id} value={product.id}>
-                              {product.name} — ${(product.discount_price ?? product.price).toFixed(2)}{" "}
+                              {product.name} — €{(product.discount_price ?? product.price).toFixed(2)}{" "}
                               ({product.stock} in stock)
                             </SelectItem>
                           ))}
@@ -234,15 +234,15 @@ export function OrderForm({ customers, products }: OrderFormProps) {
         <div className="grid max-w-sm gap-1 rounded-lg border bg-muted/30 p-4 text-sm">
           <div className="flex justify-between text-muted-foreground">
             <span>Subtotal</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>€{subtotal.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-muted-foreground">
             <span>Shipping</span>
-            <span>${Number(shippingFee || 0).toFixed(2)}</span>
+            <span>€{Number(shippingFee || 0).toFixed(2)}</span>
           </div>
           <div className="mt-1 flex justify-between border-t pt-1 font-medium text-foreground">
             <span>Total</span>
-            <span>${total.toFixed(2)}</span>
+            <span>€{total.toFixed(2)}</span>
           </div>
         </div>
 

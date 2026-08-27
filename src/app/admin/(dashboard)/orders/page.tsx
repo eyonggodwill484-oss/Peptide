@@ -158,7 +158,7 @@ export default async function OrdersPage({
                 <TableCell className="text-muted-foreground">
                   {order.order_items.reduce((sum, item) => sum + item.quantity, 0)}
                 </TableCell>
-                <TableCell>${Number(order.total).toFixed(2)}</TableCell>
+                <TableCell>€{Number(order.total).toFixed(2)}</TableCell>
                 <TableCell>
                   <Badge variant={order.payment_status === "paid" ? "default" : "secondary"}>
                     {order.payment_status}

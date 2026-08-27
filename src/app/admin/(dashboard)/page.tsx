@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Package, Tags, ShoppingCart, Users, Star, DollarSign } from "lucide-react";
+import { Package, Tags, ShoppingCart, Users, Star, Euro } from "lucide-react";
 import { getProducts } from "@/lib/data/products";
 import { getAllCategories } from "@/lib/data/categories";
 import { getOrderStats, getRecentOrders } from "@/lib/data/orders";
@@ -62,11 +62,11 @@ export default async function AdminDashboardPage() {
               <div>
                 <CardDescription>Revenue (paid orders)</CardDescription>
                 <CardTitle className="text-2xl">
-                  <AnimatedCounter value={orderStats.revenue} prefix="$" />
+                  <AnimatedCounter value={orderStats.revenue} prefix="€" />
                 </CardTitle>
               </div>
               <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <DollarSign className="size-4.5" />
+                <Euro className="size-4.5" />
               </span>
             </CardHeader>
           </Card>
@@ -116,7 +116,7 @@ export default async function AdminDashboardPage() {
                 <p className="text-muted-foreground">{order.customer?.full_name ?? "—"}</p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-medium">${Number(order.total).toFixed(2)}</span>
+                <span className="font-medium">€{Number(order.total).toFixed(2)}</span>
                 <Badge variant={order.payment_status === "paid" ? "default" : "secondary"}>
                   {order.status}
                 </Badge>

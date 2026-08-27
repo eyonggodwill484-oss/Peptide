@@ -60,24 +60,24 @@ export default async function OrderDetailPage({
                   <div>
                     <p className="font-medium">{item.product_name}</p>
                     <p className="text-muted-foreground">
-                      {item.quantity} × ${Number(item.unit_price).toFixed(2)}
+                      {item.quantity} × €{Number(item.unit_price).toFixed(2)}
                     </p>
                   </div>
-                  <span className="font-medium">${Number(item.line_total).toFixed(2)}</span>
+                  <span className="font-medium">€{Number(item.line_total).toFixed(2)}</span>
                 </div>
               ))}
               <div className="mt-2 grid gap-1 border-t pt-3 text-sm">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span>${Number(order.subtotal).toFixed(2)}</span>
+                  <span>€{Number(order.subtotal).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
                   <span>Shipping</span>
-                  <span>${Number(order.shipping_fee).toFixed(2)}</span>
+                  <span>€{Number(order.shipping_fee).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between font-medium text-foreground">
                   <span>Total</span>
-                  <span>${Number(order.total).toFixed(2)}</span>
+                  <span>€{Number(order.total).toFixed(2)}</span>
                 </div>
               </div>
             </CardContent>
